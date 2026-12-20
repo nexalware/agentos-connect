@@ -10,19 +10,45 @@ A web app where each person connects their own tools, such as Notion, Linear, Se
 
 ## Run it on your computer
 
+**1. Download the app**
+
 ```bash
 git clone https://github.com/nexalware/agentos-connect.git
 cd agentos-connect
+```
+
+**2. Make a Python environment and install**
+
+```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env                    # then add at least one model key, e.g. GROQ_API_KEY=...
-.venv/bin/nexalware agentos init        # fills in NEXALWARE_SECRETS_KEY and starts the engine
+```
+
+**3. Make your settings file**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and add at least one model key, for example `GROQ_API_KEY=...`. Everything else in it is optional.
+
+**4. Set up AgentOS**
+
+```bash
+.venv/bin/nexalware agentos init
+```
+
+This fills in `NEXALWARE_SECRETS_KEY` and starts the engine.
+
+**5. Start the app**
+
+```bash
 .venv/bin/uvicorn app.main:app --port 8000
 ```
 
-Open http://127.0.0.1:8000, sign in with your email, and connect a service on the Connections page.
+**6. Open http://127.0.0.1:8000**, sign in with your email (the code shows in the terminal), and connect a service on the Connections page.
 
-`.env.example` lists every setting and marks which are needed. Only one model key is needed to start; everything else is optional.
+On Windows, use `.venv\Scripts\` in place of `.venv/bin/`, and `copy` in place of `cp`.
 
 ## Signing in
 
