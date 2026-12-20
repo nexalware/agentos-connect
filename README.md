@@ -1,29 +1,12 @@
 # AgentOS Connect
 
-**See [Nexalware AgentOS](https://github.com/nexalware/nexalware-agentos) in action.** Connect is a chat app where each person connects their own tools, such as GitHub, Notion, Linear and Vercel, and asks an assistant to do the work in them. Nothing changes until the person says yes.
-
-Clone it, add one AI key, and try it on your own computer in about five minutes.
-
-## What you can try
-
-- **Ask it to do real work.** "Open an issue for this bug in GitHub", "what failed in Sentry today?", "list my Vercel projects". It finds the right tools itself, from 29 services or any MCP server you add.
-- **Approve every change.** Before anything is created, sent or deleted, you see in plain words what will happen and press Allow or Deny.
-- **Give it bigger tasks.** It makes a plan, runs the independent parts at the same time, and asks you before carrying on if a step fails.
-- **Add files, projects and pictures.** Ask questions about them, or say "put my project on GitHub".
-- **Talk to it.** Have a live conversation, or speak one message and check it before sending.
-- **Keep long chats cheap.** Old tool results are shortened only when it saves money.
+A web app where each person connects their own tools, such as Notion, Linear, Sentry and Vercel, and asks an assistant to do tasks in them. It can also read websites, search the web, read files and whole projects, and look at pictures. Every change waits for the person's approval first. It is built on [Nexalware AgentOS](https://pypi.org/project/nexalware-agentos/).
 
 ## What it shows about AgentOS
 
-| In Connect | The AgentOS feature behind it |
-|---|---|
-| Each person signs in to their own tools | `each_user_has_own_account=True` and `Labels(user=...)`: sign-ins are encrypted and never shared between people |
-| Allow / Deny cards | Approvals built by the engine from the exact action, never from the model's words |
-| It finds tools when needed | `find_tools`: only the tools a message needs are sent to the model |
-| Plans for bigger tasks | Plans and crew agents that work in parallel |
-| Keeps working when a provider fails | Automatic fallback: when a provider is down or out of credit, the next one takes over |
-| Voice | `transcribe` and `speak`, with any provider you have a key for |
-| Cheaper long chats | `shorten_old_results` |
+- **Your own accounts.** Every MCP server uses `each_user_has_own_account=True`, and every run says whose it is with `Labels(user=...)`. AgentOS keeps each person's sign-in encrypted and never lends it to anyone else.
+- **Approval before it acts.** The engine builds each approval's summary from the exact arguments, never from the model's words. Only the person the run is for can answer it.
+- **Any MCP server.** 29 services are ready to connect, and people can add any https MCP server by its address.
 
 ## Run it on your computer
 
