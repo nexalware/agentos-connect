@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AgentOS Connect</title>
+  <link rel="icon" type="image/png" href="/static/icon.png">
+  <link rel="apple-touch-icon" href="/static/icon-phone.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/highlight.min.js" defer></script>
+  <script src="/static/markdown.js" defer></script>
+  <script src="/static/app.js" defer></script>
+  <script src="/static/extras.js" defer></script>
+  <script src="/static/files.js" defer></script>
+  <script src="/static/sample.js" defer></script>
+  <script src="/static/chats.js" defer></script>
+  <script src="/static/profile.js" defer></script>
+  <script src="/static/speech.js" defer></script>
+  <script src="/static/voice.js" defer></script>
+</head>
+<body>
+  <section id="auth" class="auth" hidden>
+    <div class="auth-intro">
+      <div class="wordmark"><img src="/static/icon.png" alt="" width="28" height="28">AgentOS <span>Connect</span></div>
+      <div class="auth-copy">
+        <h1>Tell it what you want.</h1>
+        <p class="auth-lede">It gets the job done with the tools you already use.</p>
+        <div id="sample" class="sample" role="img" aria-label="Example: you ask it to plan a website launch for 30 June. It drafts 4 tasks with dates, asks you before it creates them in monday.com, and sets up the project after you allow it.">
+          <p class="msg-user"><span id="sample-typed"></span><span id="sample-rest">Plan our website launch. We go live on 30 June.</span></p>
+          <div class="sample-plan" data-from="1">
+            <p><strong>Website launch</strong><small><i>Draft plan</i><i>Created</i></small></p>
+            <ul class="sample-tasks">
+              <li><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Design the pages</span><b class="week-1"><i></i></b><time>8 June</time></li>
+              <li><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Write the content</span><b class="week-2"><i></i></b><time>16 June</time></li>
+              <li><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Build and test</span><b class="week-3"><i></i></b><time>27 June</time></li>
+              <li><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Go live</span><b class="week-4"><i></i></b><time>30 June</time></li>
+            </ul>
+          </div>
+          <div class="notice ask" data-from="2">
+            <div class="notice-head"><span class="tag">Approval</span>Your assistant wants to create a task in monday.com</div>
+            <div class="sample-answer">
+              <div class="notice-actions"><span class="btn btn-primary">Allow</span><span id="sample-allow" class="btn btn-quiet">Allow for the whole chat</span><span class="btn btn-ghost">Don't allow</span></div>
+              <p class="result">Allowed for the rest of this chat</p>
+            </div>
+          </div>
+          <p class="sample-done" data-from="5">Done. I created the project in monday.com with all 4 tasks.</p>
+          <svg id="sample-hand" class="sample-hand" viewBox="0 0 20 20"><path d="M4 2v14l3.8-3.4 2.4 5.2 2.4-1.1-2.4-5.1H15.5z"/></svg>
+        </div>
+      </div>
+      <p class="fine">It asks for approval before it changes anything.</p>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-form">
+        <div id="auth-start">
+          <h2 class="start-title">Sign in or sign up</h2>
+          <a class="btn btn-quiet btn-block" href="/sign-in/google"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.97 11.97 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>Continue with Google</a>
+          <a class="btn btn-quiet btn-block" href="/sign-in/github"><svg class="brand" viewBox="0 0 16 16" aria-hidden="true"><path fill="#161614" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</a>
+          <div class="or"><span>or</span></div>
+          <form id="email-form" autocomplete="on">
+            <label>Email address<input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" spellcheck="false" autocapitalize="none" required></label>
+            <button id="email-submit" class="btn btn-primary btn-block" type="submit">Continue with email</button>
+          </form>
+        </div>
+        <form id="code-form" hidden>
+          <h2>Enter your code</h2>
+          <p id="code-sent" class="muted" role="status"></p>
+          <label>6-digit code<input id="auth-code" class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="000000" required></label>
+          <button id="code-submit" class="btn btn-primary btn-block" type="submit">Continue</button>
+          <p class="switch"><button id="code-again" class="btn-text" type="button">Send a new code</button> · <button id="code-back" class="btn-text" type="button">Use another way</button></p>
+        </form>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <p class="fine fine-phone">It asks for approval before it changes anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="wordmark small"><img src="/static/icon.png" alt="" width="28" height="28">AgentOS <span>Connect</span></div>
+      <button id="new-chat" class="btn btn-quiet btn-block new-chat" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>New chat
+      </button>
+      <nav class="nav">
+        <button id="nav-chat" class="nav-item active" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Assistant
+        </button>
+        <button id="nav-connections" class="nav-item" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.5 4.5 6a2.5 2.5 0 0 0 3.5 3.5L9.5 8M10 11.5 11.5 10A2.5 2.5 0 0 0 8 6.5L6.5 8"/></svg>Connections<span id="connected-count" class="count">0</span>
+        </button>
+        <button id="nav-history" class="nav-item" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8A5.5 5.5 0 1 0 4.2 4M2.5 2.5V5H5M8 5v3.2l2.2 1.3"/></svg>History
+        </button>
+      </nav>
+      <div class="side-label">Recent</div>
+      <ul id="chat-list" class="chat-list"></ul>
+      <div class="me-box">
+        <div id="me-menu" class="me-menu" role="menu" hidden>
+          <div class="me-head"><span class="avatar" id="menu-initial"></span><div><strong id="menu-name"></strong><small id="menu-email"></small></div></div>
+          <button id="menu-settings" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.5 2.6-3.8 5-3.8s4.4 1.3 5 3.8"/></svg>Profile and settings</button>
+          <button id="menu-connections" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.5 4.5 6a2.5 2.5 0 0 0 3.5 3.5L9.5 8M10 11.5 11.5 10A2.5 2.5 0 0 0 8 6.5L6.5 8"/></svg>Connections</button>
+          <button id="menu-history" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8A5.5 5.5 0 1 0 4.2 4M2.5 2.5V5H5M8 5v3.2l2.2 1.3"/></svg>History</button>
+          <hr>
+          <button id="logout" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.5h-4v11h4M10 5l3 3-3 3M13 8H6"/></svg>Log out</button>
+        </div>
+        <button id="me" class="me" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Your account">
+          <span class="avatar" id="me-initial"></span>
+          <span id="me-name" class="me-name"></span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6.2 3-3 3 3M5 9.8l3 3 3-3"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="view-chat" class="view chat-view">
+        <div id="drop-here" class="drop-here" hidden><strong>Drop files, pictures or a folder here</strong><small>Code, text, PDF, Word and pictures</small></div>
+        <header class="topbar">
+          <h1 id="chat-title" class="topbar-title">New chat</h1>
+          <div id="chat-tools" class="tool-dots"></div>
+        </header>
+        <div id="messages" class="messages"><div class="column" id="column"></div></div>
+        <div class="composer-wrap">
+          <div id="voice-bar" class="voice-bar" hidden>
+            <span id="voice-level" class="voice-level" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="voice-state" role="status"></span>
+            <button id="voice-end" class="btn-text muted-link" type="button">End</button>
+          </div>
+          <form id="composer" class="composer">
+            <div id="reply" class="reply" hidden><span id="reply-text"></span><button id="reply-remove" type="button" aria-label="Do not reply to this">×</button></div>
+            <div id="pictures" class="pictures" hidden></div>
+            <div id="uploads" class="uploads" hidden></div>
+            <textarea id="message" rows="1" maxlength="8000" placeholder="Ask anything, or for a task in your connected tools"></textarea>
+            <div class="composer-row">
+              <div class="mic-box add-box">
+                <div id="add-menu" class="mic-menu add-menu" role="menu" hidden>
+                  <button id="add-files" type="button" role="menuitem"><strong>Files and pictures</strong><small>Code, text, PDF, Word and pictures.</small></button>
+                  <button id="add-folder" type="button" role="menuitem"><strong>Folder</strong><small>A whole project. Passwords and downloaded packages are left out.</small></button>
+                </div>
+                <button id="add" class="btn btn-quiet mic" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Add files" title="Add files, pictures or a folder">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                </button>
+              </div>
+              <input id="file-input" type="file" multiple hidden>
+              <input id="folder-input" type="file" webkitdirectory multiple hidden>
+              <select id="model" class="model" aria-label="Model" title="The model that answers"></select>
+              <span class="hint">Every change asks you first</span>
+              <button id="stop" class="btn btn-quiet" type="button" hidden>Stop</button>
+              <div class="mic-box">
+                <div id="mic-menu" class="mic-menu" role="menu" hidden>
+                  <button id="mic-talk" type="button" role="menuitem"><strong>Talk live</strong><small>Have a conversation. It answers aloud, and you can interrupt it.</small></button>
+                  <button id="mic-once" type="button" role="menuitem"><strong>Speak once</strong><small>Say one message. It becomes text you can check before you send it.</small></button>
+                  <label class="mic-language">I speak <select id="voice-language"><option value="">Any language</option></select></label>
+                </div>
+                <button id="mic" class="btn btn-quiet mic" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Talk" title="Talk">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1.5" width="4" height="8" rx="2"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5"/></svg>
+                </button>
+              </div>
+              <button id="send" class="btn btn-primary send" type="submit" aria-label="Send">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-connections" class="view connections-view" hidden>
+        <div class="page">
+          <header class="page-head">
+            <h1>Connections</h1>
+            <p class="lede">Sign in with your own accounts. Only you can use them, and the assistant asks before every action it takes.</p>
+          </header>
+          <div class="toolbar">
+            <div class="search">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+              <input id="search" type="search" placeholder="Search services" spellcheck="false">
+            </div>
+            <div id="filters" class="segmented" role="tablist"></div>
+          </div>
+          <div id="services" class="groups"></div>
+          <form id="custom-form" class="panel custom">
+            <div class="custom-head">
+              <h2>Add any MCP server</h2>
+              <p class="muted">Paste the https address of any MCP server on the internet. If it needs a sign-in, you sign in with your own account.</p>
+            </div>
+            <div class="custom-row">
+              <input id="custom-name" placeholder="Name" maxlength="40" required>
+              <input id="custom-url" placeholder="https://example.com/mcp" maxlength="500" required spellcheck="false">
+              <button class="btn btn-primary" type="submit">Add server</button>
+            </div>
+            <p id="custom-error" class="error" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-history" class="view connections-view" hidden>
+        <div class="page">
+          <header class="page-head">
+            <h1>History</h1>
+            <p class="lede">What the assistant did in your tools, the websites it opened, and who allowed it. Only you can see it.</p>
+          </header>
+          <div id="history" class="history"></div>
+          <button id="history-more" class="btn btn-quiet" type="button" hidden>Show older</button>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view connections-view" hidden>
+        <div class="page settings">
+          <header class="settings-head">
+            <span class="avatar big" id="settings-initial"></span>
+            <div><h1 id="settings-name"></h1><p id="settings-email" class="muted"></p></div>
+          </header>
+
+          <h2>Profile</h2>
+          <form id="profile-form" class="panel block">
+            <label>What should I call you?<input id="profile-name" maxlength="60" autocomplete="name" placeholder="Your name"></label>
+            <label>What should I keep in mind in every chat?<textarea id="profile-about" rows="4" maxlength="1500" placeholder="For example: I am a Python developer. Keep answers short and show code first."></textarea></label>
+            <div class="block-end"><span id="profile-said" class="said" role="status"></span><button class="btn btn-primary" type="submit">Save</button></div>
+          </form>
+
+          <h2>Preferences</h2>
+          <div class="panel">
+            <label class="setting"><span><strong>Model</strong><small>The one that answers you.</small></span><select id="settings-model"></select></label>
+            <label class="setting"><span><strong>Language you speak</strong><small>For talking with the microphone.</small></span><select id="settings-language"></select></label>
+          </div>
+
+          <h2>Account</h2>
+          <div class="panel">
+            <div class="setting"><strong>Email</strong><span id="account-email"></span></div>
+            <div class="setting"><strong>Username</strong><span id="account-username"></span></div>
+            <div class="setting"><strong>Member since</strong><span id="account-since"></span></div>
+          </div>
+
+          <h2>Security</h2>
+          <div class="panel">
+            <div class="setting"><span><strong>Other devices</strong><small>Log out everywhere except here.</small><span id="others-said" class="said" role="status"></span></span><button id="others-out" class="btn btn-quiet" type="button">Log out others</button></div>
+          </div>
+
+          <h2>Your data</h2>
+          <div class="panel">
+            <div class="setting"><span><strong>Delete all chats</strong><small>With their pictures, files and what the assistant remembers of them.</small><span id="delete-chats-said" class="said" role="status"></span></span><button id="delete-chats" class="btn btn-danger" type="button">Delete</button></div>
+            <div id="delete-chats-sure" class="block inner" hidden><p>Delete all your chats? This cannot be undone.</p><div class="block-end"><button id="delete-chats-no" class="btn btn-quiet" type="button">Keep them</button><button id="delete-chats-yes" class="btn btn-danger" type="button">Delete all chats</button></div></div>
+            <div class="setting"><span><strong>Delete account</strong><small>Your chats, pictures, files, sign-ins to services and personal details.</small></span><button id="delete-account" class="btn btn-danger" type="button">Delete</button></div>
+            <form id="delete-account-form" class="block inner" hidden>
+              <p>This cannot be undone. The owner of this app keeps the security record of past actions, without your name or email.</p>
+              <label>The 6-digit code we sent you<input id="delete-code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="000000" required></label>
+              <div class="block-end"><span id="delete-account-said" class="said" role="status"></span><button id="delete-account-no" class="btn btn-quiet" type="button">Keep my account</button><button class="btn btn-danger" type="submit">Delete my account</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <button id="reply-button" class="reply-button" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 2.5 7.5l4 4M2.5 7.5h7a4 4 0 0 1 4 4v1"/></svg>Reply</button>
+  <div id="chat-menu" class="chat-menu" role="menu" hidden></div>
+  <dialog id="log-out" class="confirm" aria-labelledby="log-out-title" aria-describedby="log-out-text">
+    <h2 id="log-out-title">Log out?</h2>
+    <p id="log-out-text">Your chats and connected services stay saved for when you sign in again.</p>
+    <p id="log-out-problem" class="error" role="alert" hidden>You are still logged in, because the app could not be reached. Please try again.</p>
+    <div class="confirm-end"><button id="log-out-no" class="btn btn-quiet" type="button">Cancel</button><button id="log-out-yes" class="btn btn-primary" type="button">Log out</button></div>
+  </dialog>
+</body>
+</html>
